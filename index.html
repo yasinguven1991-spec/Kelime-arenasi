@@ -1,6 +1,6 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101735"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Kelime Arenası</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><style>
 :root{color-scheme:dark;--navy:#101735;--panel:#1c2b52;--gold:#ffd878;--blue:#4c79ff;--green:#167d50;--yellow:#b58313;--muted:#aab9d7}*{box-sizing:border-box}body{margin:0;font:16px system-ui,-apple-system,sans-serif;color:#fff;background:radial-gradient(ellipse at 50% 0,#253f85 0%,#101735 46%,#090e20 100%);min-height:100dvh}main{max-width:500px;margin:auto;padding:calc(12px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));}button,input{font:inherit}button{border:0;color:inherit;cursor:pointer;touch-action:manipulation;font-weight:750;border-radius:13px;background:#293e70;min-height:44px}button:active{transform:scale(.98)}button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}button:disabled{opacity:.48;cursor:default}h1,h2,p{margin:0}h1{font-size:clamp(32px,9vw,46px);line-height:1;letter-spacing:-1.5px;color:var(--gold);text-shadow:0 2px 20px #ffca6350}h2{font-size:20px}small,.muted{color:var(--muted)}.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.logo{font-weight:900;letter-spacing:1.7px;color:var(--gold);font-size:12px}.icon{min-width:44px;padding:0 10px}.hero{text-align:center;padding:25px 8px 20px}.hero p{margin:10px 0;color:#c9d8ff}.pill{display:inline-block;border:1px solid #ffffff30;border-radius:20px;padding:6px 12px;color:#e3eaff;font-size:12px;letter-spacing:1px}.panel{padding:14px;background:#1c2b52cc;border:1px solid #ffffff20;border-radius:20px;margin-bottom:12px;box-shadow:0 8px 28px #0003}.stats,.options,.actions{display:flex;gap:8px}.stats>div{flex:1;text-align:center;padding:8px 3px}.stats b{display:block;font-size:21px;color:var(--gold)}.options button,.actions button{flex:1}.options button[aria-pressed=true]{background:var(--gold);color:#22243b}.mode{display:flex;text-align:left;align-items:center;width:100%;gap:12px;padding:14px;margin-top:9px;background:linear-gradient(110deg,#294fa5,#223970)}.mode strong{display:block;font-size:18px}.mode small{display:block;font-weight:500;margin-top:3px}.mode span:first-child{font-size:27px}.primary{background:linear-gradient(120deg,#416fff,#2448c7);box-shadow:0 3px 10px #0b1d61}.gold{background:linear-gradient(120deg,#ffdf87,#e9af3f);color:#18203b}.full{width:100%;margin-top:9px}.board{display:grid;gap:5px;justify-content:center;margin:9px auto 12px}.guessrow{display:flex;gap:5px}.tile{width:clamp(42px,13vw,64px);height:clamp(40px,11.6vw,58px);border-radius:9px;border:1px solid #6077ab;background:#16264a;display:grid;place-items:center;font-size:clamp(21px,6vw,30px);font-weight:900;min-height:0;padding:0}.tile.active{border:2px solid #c5d6ff}.tile.locked{color:var(--gold);border-color:var(--gold)}.tile.correct,.key.correct{background:var(--green);border-color:#5ddd98}.tile.present,.key.present{background:var(--yellow);border-color:#ffd878}.tile.absent,.key.absent{background:#3b4861;border-color:#59667b}.tile.prefill{background:#234c43;border-color:#67cc91}.gamebar{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px}.gamebar b{color:var(--gold);font-size:19px}.keyrow{display:flex;gap:4px;margin:4px 0}.key{flex:1;min-width:0;padding:0;font-size:17px;border-radius:7px;min-height:43px;background:#344b7b}.key:disabled{opacity:.7}.message{min-height:34px;text-align:center;padding:7px;color:#f7dc9c;font-size:14px;font-weight:650}.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;font-size:11px;color:#c5d0e7;margin:10px 0}.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:3px}.result{text-align:center}.result h2{color:var(--gold);font-size:27px;margin-bottom:5px}.result p{margin:5px 0}.hidden,[hidden]{display:none!important}input{width:100%;background:#101735;color:white;border:1px solid #6276a5;border-radius:9px;padding:10px;margin:6px 0}dialog{width:min(92vw,460px);background:#19294c;border:1px solid #6981af;color:white;border-radius:20px;padding:20px}dialog::backdrop{background:#000a}dialog p{margin:9px 0;line-height:1.5}label{display:block;font-size:14px}.footer{text-align:center;font-size:12px;color:var(--muted);padding:4px}.scoreline{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #ffffff18}.mini{font-size:13px} @media(max-height:710px){.hero{padding:14px 0}.board{gap:3px;margin:5px auto}.tile{height:39px}.guessrow{gap:4px}.key{min-height:37px}.panel{padding:10px;margin-bottom:8px}.message{min-height:28px;padding:4px}.legend{margin:5px 0}.header{margin-bottom:7px}}
-</style></head><body><main><header class="header"><div class="logo">✦ KELİME ARENASI</div><div><button class="icon" id="sound" aria-label="Sesi aç veya kapat">🔊</button> <button class="icon" id="help" aria-label="Nasıl oynanır">?</button></div></header><section id="home"><div class="hero"><span class="pill">TÜRKÇE KELİME YARIŞMASI</span><h1 style="margin-top:13px">KELİME<br>ARENASI</h1><p>İlk harf bizden, zafer senden!</p></div><div class="panel stats"><div><small>⭐ Puan</small><b id="total">0</b></div><div><small>🏆 Kupa</small><b id="cups">0</b></div><div><small>🔥 Rekor</small><b id="best">0</b></div></div><div class="panel"><h2>Kelime uzunluğu</h2><div class="options" style="margin-top:10px"><button data-length="3" aria-pressed="false">3 harf</button><button data-length="4" aria-pressed="true">4 harf</button><button data-length="5" aria-pressed="false">5 harf</button></div></div><div class="panel"><h2>Yarışma modunu seç</h2><button class="mode" data-mode="learn"><span>📚</span><span><strong>Öğrenme modu</strong><small>Süresiz, rahatça keşfet</small></span></button><button class="mode" data-mode="champ"><span>🏆</span><span><strong>Şampiyonluk</strong><small>90 saniye · seri yap, rekor kır</small></span></button><button class="mode" data-mode="family"><span>👨‍👩‍👧</span><span><strong>Aile yarışması</strong><small>2–4 oyuncu · sırayla yarışın</small></span></button></div><div class="footer">Reklamsız • Üyeliksiz • Bilgiler yalnızca cihazında</div></section><section id="play" hidden><div class="gamebar"><button class="icon" id="exit" aria-label="Ana menü">‹</button><div><small id="player"></small><br><b id="points">0</b> puan</div><div><small id="roundLabel"></small><br><b id="clock">∞</b></div></div><div id="board" class="board" aria-label="Tahmin tahtası"></div><div class="legend"><span><i style="background:var(--green)"></i>Doğru yer</span><span><i style="background:var(--yellow)"></i>Başka yer</span><span><i style="background:#64748b"></i>Harf yok</span></div><div id="message" class="message" role="status" aria-live="polite"></div><div id="controls"><div class="actions"><button id="hint">💡 İpucu</button><button id="joker">✨ Harf aç</button></div><div id="keyboard" style="margin-top:7px"></div><div class="actions" style="margin-top:7px"><button id="erase">⌫ Sil</button><button class="gold" id="submit" style="flex:2">TAHMİN ET</button></div></div><div id="result" class="panel result" hidden><h2 id="resultTitle"></h2><p id="answer"></p><p id="definition" class="muted"></p><p id="earned"></p><button id="listen" class="full">🔊 Kelimeyi dinle</button><button id="next" class="gold full">Sonraki kelime →</button></div></section></main><dialog id="helpDialog"><h2>Nasıl oynanır?</h2><p>İlk harf hazır. Kalan harfleri seç ve 5 denemede kelimeyi bul.</p><p>🟩 Doğru harf, doğru yerde.<br>🟨 Harf var, yeri yanlış.<br>⬜ Harf yok ya da fazladan kullanılmış.</p><p>Yeşil harfler sonraki denemeye taşınır. Bir kutuya dokunarak değiştirebilirsin. Sözlükte bulunmayan tahmin hakkını azaltmaz. Her kelimede bir harf jokeri var.</p><p>Telefonuna eklemek için Safari'de Paylaş → Ana Ekrana Ekle (yayımlanmış web adresinden).</p><button class="full gold" onclick="this.closest('dialog').close()">Anladım!</button></dialog><dialog id="familyDialog"><h2>Aile yarışması</h2><p>Herkes aynı uzunlukta üç farklı kelime çözer.</p><div id="names"></div><button class="full" id="addPlayer">+ Oyuncu ekle</button><button class="full gold" id="familyStart">Yarışmayı başlat</button><button class="full" onclick="this.closest('dialog').close()">Vazgeç</button></dialog><dialog id="finishDialog"><h2 id="finishTitle">Yarışma bitti!</h2><div id="ranking"></div><button class="gold full" id="finishHome">Ana menüye dön</button></dialog><script>
+</style></head><body><main><header class="header"><div class="logo">✦ KELİME ARENASI</div><div><button class="icon" id="sound" aria-label="Sesi aç veya kapat">🔊</button> <button class="icon" id="help" aria-label="Nasıl oynanır">?</button></div></header><section id="home"><div class="hero"><span class="pill">TÜRKÇE KELİME YARIŞMASI</span><h1 style="margin-top:13px">KELİME<br>ARENASI</h1><p>İlk harf bizden, zafer senden!</p></div><div class="panel stats"><div><small>⭐ Puan</small><b id="total">0</b></div><div><small>🏆 Kupa</small><b id="cups">0</b></div><div><small>🔥 Rekor</small><b id="best">0</b></div></div><div class="panel"><h2>Kelime uzunluğu</h2><div class="options" style="margin-top:10px"><button data-length="3" aria-pressed="false">3 harf</button><button data-length="4" aria-pressed="true">4 harf</button><button data-length="5" aria-pressed="false">5 harf</button></div></div><div class="panel"><h2>Yarışma modunu seç</h2><button class="mode" data-mode="learn"><span>📚</span><span><strong>Öğrenme modu</strong><small>Süresiz, rahatça keşfet</small></span></button><button class="mode" data-mode="champ"><span>🏆</span><span><strong>Şampiyonluk</strong><small>90 saniye · seri yap, rekor kır</small></span></button><button class="mode" data-mode="family"><span>👨‍👩‍👧</span><span><strong>Aile yarışması</strong><small>2–4 oyuncu · sırayla yarışın</small></span></button></div><div class="footer" id="dictStatus" aria-live="polite"></div><div class="footer">Sürüm 2.0 • Reklamsız • Üyeliksiz • Bilgiler yalnızca cihazında</div></section><section id="play" hidden><div class="gamebar"><button class="icon" id="exit" aria-label="Ana menü">‹</button><div><small id="player"></small><br><b id="points">0</b> puan</div><div><small id="roundLabel"></small><br><b id="clock">∞</b></div></div><div id="board" class="board" aria-label="Tahmin tahtası"></div><div class="legend"><span><i style="background:var(--green)"></i>Doğru yer</span><span><i style="background:var(--yellow)"></i>Başka yer</span><span><i style="background:#64748b"></i>Harf yok</span></div><div id="message" class="message" role="status" aria-live="polite"></div><div id="controls"><div class="actions"><button id="hint">💡 İpucu</button><button id="joker">✨ Harf aç</button></div><div id="keyboard" style="margin-top:7px"></div><div class="actions" style="margin-top:7px"><button id="erase">⌫ Sil</button><button class="gold" id="submit" style="flex:2">TAHMİN ET</button></div></div><div id="result" class="panel result" hidden><h2 id="resultTitle"></h2><p id="answer"></p><p id="definition" class="muted"></p><p id="earned"></p><button id="listen" class="full">🔊 Kelimeyi dinle</button><button id="next" class="gold full">Sonraki kelime →</button></div></section></main><dialog id="helpDialog"><h2>Nasıl oynanır?</h2><p>İlk harf hazır. İstersen kelimeyi baştan yaz: ilk harf yeniden tuşlanırsa tekrar eklenmez. Yeşil kutuları kontrol et, 5 denemede kelimeyi bul.</p><p>🟩 Doğru harf, doğru yerde.<br>🟨 Harf var, yeri yanlış.<br>⬜ Harf yok ya da fazladan kullanılmış.</p><p>Yeşil harfler sonraki denemeye taşınır. Bir kutuya dokunarak değiştirebilirsin. Sözlükte bulunmayan tahmin hakkını azaltmaz. Her kelimede bir harf jokeri var.</p><p>Telefonuna eklemek için Safari'de Paylaş → Ana Ekrana Ekle (yayımlanmış web adresinden).</p><button class="full gold" onclick="this.closest('dialog').close()">Anladım!</button></dialog><dialog id="familyDialog"><h2>Aile yarışması</h2><p>Herkes aynı uzunlukta üç farklı kelime çözer.</p><div id="names"></div><button class="full" id="addPlayer">+ Oyuncu ekle</button><button class="full gold" id="familyStart">Yarışmayı başlat</button><button class="full" onclick="this.closest('dialog').close()">Vazgeç</button></dialog><dialog id="finishDialog"><h2 id="finishTitle">Yarışma bitti!</h2><div id="ranking"></div><button class="gold full" id="finishHome">Ana menüye dön</button></dialog><script>
 const RAW=`ARI|Bal yapan böcek
 AYI|Bal seven iri hayvan
 BAL|Arıların yaptığı tatlı
@@ -208,9 +208,505 @@ DOKUZ|Sekizden sonraki sayı
 ARABA|Dört tekerlekli taşıt
 SİNEK|Vızıldayan küçük böcek
 BÖCEK|Altı bacaklı hayvan
-FENER|Taşınabilir ışık kaynağı`;
+FENER|Taşınabilir ışık kaynağı
+ADA|Her yanı suyla çevrili kara parçası
+ACI|Biberin yakıcı tadı
+AÇI|İki çizginin birleşirken oluşturduğu açıklık
+AŞI|Hastalıklardan korunmaya yardımcı uygulama
+BAĞ|Üzümlerin yetiştiği alan
+BAŞ|Vücudumuzun en üst bölümü
+BOŞ|İçinde bir şey olmayan
+CAN|Yaşam, canlılık
+DAR|Geniş olmayan
+DİL|Tat almamıza ve konuşmamıza yardım eder
+DİZ|Bacağımızın bükülen eklemi
+FAR|Arabanın önündeki ışık
+GAZ|Maddenin hava gibi olan durumu
+GÖK|Gökyüzünün kısa adı
+GRİ|Siyah ve beyazın karışımı olan renk
+HAT|Bir çizgi ya da bağlantı yolu
+İKİ|Birden sonra gelen sayı
+İLK|En başta olan
+İYİ|Kötünün karşıtı
+KAN|Damarlarımızda dolaşan kırmızı sıvı
+KAS|Vücudumuzun hareket etmesini sağlar
+KIR|Şehir dışındaki açık yeşil alan
+KÜL|Yanan odunun ardından kalan toz
+MOR|Kırmızı ile mavinin karışımı olan renk
+NAL|Atın ayağına takılan metal parça
+NEM|Havadaki su miktarı
+ODA|Evin duvarlarla ayrılmış bölümü
+PAY|Bölüşürken herkese düşen kısım
+RAF|Kitapların dizildiği yatay yer
+SAP|Çiçeğin gövdesi ya da bir aletin tutulan kısmı
+SES|Kulağımızla duyduğumuz şey
+SOL|Sağın karşıtı
+SON|Bir şeyin bitişi
+TAT|Dilimizle algıladığımız özellik
+TEK|Çifti olmayan sayı veya nesne
+TEN|Vücudumuzun dışını kaplayan deri
+TER|Sıcaklayınca cildimizden çıkan sıvı
+TÜY|Kuşların vücudunu örter
+TÜP|İçi boş silindir biçiminde kap
+VAR|Yokun karşıtı
+YAĞ|Yemeklerde kullanılan kaygan madde
+YAN|Bir şeyin sağındaki veya solundaki bölüm
+YAŞ|Kaç yıldır yaşadığımızı anlatır
+YEM|Hayvanlara verilen yiyecek
+YER|Üzerinde durduğumuz zemin
+YOK|Var olmayan
+ZOR|Kolayın karşıtı
+ABLA|Bizden büyük kız kardeş
+ADIM|Yürürken ayağımızı bir kez ileri atma
+AFİŞ|Duyuru için asılan büyük resimli kâğıt
+AİLE|Anne, baba ve çocuklar gibi yakın kişiler
+AKIL|Düşünme ve anlama yeteneği
+ALIN|Kaşlarımızla saçlarımızın arasındaki yer
+AMCA|Babamızın erkek kardeşi
+ARKA|Önün karşıtı
+ASKI|Giysileri asmaya yarayan araç
+ATEŞ|Yanarken ısı ve ışık çıkarır
+AYNA|Kendi görüntümüzü görürüz
+BACA|Dumanın çatıdan çıkmasını sağlar
+BALO|Dans edilen eğlenceli toplantı
+BANK|Parktaki uzun oturak
+BANT|Yapıştırmak için kullanılan şerit
+BATI|Güneşin battığı yön
+BİNA|İnsanların içinde yaşadığı veya çalıştığı yapı
+BORU|İçinden su geçebilen uzun silindir
+BUĞU|Soğuk camda oluşan küçük su damlaları
+BÜYÜ|Masallarda kullanılan sihir
+CADI|Masallarda süpürgeyle uçan karakter
+ÇARE|Bir sorunu gidermenin yolu
+DAMA|Tahta üzerinde taşlarla oynanan oyun
+DOĞA|Bitkiler, hayvanlar ve doğal çevre
+DOLU|İçinde boş yer kalmayan
+DOST|Çok yakın arkadaş
+EKİM|Eylül ile kasım arasındaki ay
+ELEK|Un gibi maddeleri ayırmaya yarayan araç
+FİLM|Sinemada izlediğimiz hareketli görüntüler
+GAGA|Kuşun ağzındaki sert kısım
+HALA|Babamızın kız kardeşi
+İLAÇ|Hastalıkların tedavisinde kullanılan madde
+İSİM|Bir kişiyi veya şeyi adlandıran söz
+KALE|Eski zamanlarda korunmak için yapılan yapı
+KARE|Dört eşit kenarlı ve dört dik açılı şekil
+KASA|Para veya eşya saklanan kap
+KAZA|İstemeden meydana gelen üzücü olay
+KEÇE|Yünden yapılan kalın kumaş
+KİLO|Ağırlık söylerken kullanılan ölçü
+KONU|Konuşulan veya üzerinde çalışılan şey
+KORU|Ağaçlarla kaplı küçük doğal alan
+KUĞU|Uzun boyunlu, çoğunlukla beyaz su kuşu
+LİSE|Ortaokuldan sonraki okul
+MAMA|Bebeklere veya hayvanlara verilen yiyecek
+MAYO|Yüzerken giyilen giysi
+MİDE|Yediklerimizi sindiren organlardan biri
+MODA|Bir dönemde yaygın olan giyim tarzı
+MÜZE|Değerli ve eski eserlerin sergilendiği yer
+NEŞE|Sevinç ve mutluluk hali
+ODUN|Yakmak için kullanılan ağaç parçası
+OLTA|Balık tutmaya yarayan araç
+OTEL|Yolculukta konakladığımız yer
+ÖDEV|Okul için verilen çalışma
+ÖĞLE|Günün ortasındaki zaman
+ÖYKÜ|Kısa hikâye
+PARA|Alışverişte kullandığımız ödeme aracı
+PUAN|Oyundaki başarı sayısı
+SAYI|Miktarı anlatan matematiksel kavram
+SIRA|Birbiri ardına dizilme veya okul oturağı
+ŞİİR|Dizelerle yazılan edebî eser
+TAKI|Kolye ve bilezik gibi süs eşyası
+TANE|Bir bütünün tek parçası
+UYKU|Gözlerimizi kapatıp dinlendiğimiz durum
+VAZO|İçine çiçek konulan kap
+YAPI|İnsanların yaptığı bina gibi eser
+YARA|Deride oluşan hasar
+YAZI|Harflerle anlatılan düşünce
+YUVA|Bir hayvanın veya ailenin barındığı yer
+AĞIZ|Yemek yediğimiz ve konuştuğumuz yer
+AĞRI|Vücudumuzda hissettiğimiz sızı
+AĞIR|Hafifin karşıtı
+AÇIK|Kapalı olmayan
+ARPA|Tahıl türü
+ASMA|Üzüm veren bitki
+BABA|Ebeveynlerimizden biri
+BERE|Başımızı sıcak tutan örme başlık
+BİLE|Dahi anlamında kullanılan söz
+BLOK|Bir arada duran büyük parça
+BOŞA|Sonuç almadan, gereksiz yere
+CİPS|İnce dilimlenip kızartılan patates atıştırmalığı
+ÇATI|Evin en üstündeki koruyucu bölüm
+ÇENE|Ağzımızın altındaki kemik bölümü
+ÇITA|İnce uzun tahta parçası
+DANA|Genç sığır
+DİŞİ|Erkek olmayan canlı
+DURU|Berrak ve temiz
+ESER|Bir kişinin ortaya koyduğu ürün
+ESKİ|Yeninin karşıtı
+EZGİ|Melodi, güzel ses dizisi
+FİLE|Ağ biçimindeki torba
+FREN|Taşıtı durdurmaya yarayan araç
+HANE|Ev veya sayı basamağı
+HECE|Bir sesle söylenen kelime bölümü
+HİLE|Oyunda veya işte aldatıcı davranış
+HOBİ|Boş zamanlarda severek yapılan uğraş
+İNCİ|Midye içinde oluşan parlak değerli tane
+KATI|Maddenin belirli biçimi olan hali
+KAZI|Toprağı kazarak yapılan çalışma
+KENT|Şehir
+KİRA|Bir şeyi kullanmak için ödenen ücret
+KREM|Cilde sürülen yumuşak madde
+KURU|Islak olmayan
+KÜPE|Kulağa takılan süs eşyası
+LİRA|Türk parasının birimi
+MEŞE|Palamut veren ağaç
+NİCE|Çok sayıda
+OCAK|Yılın ilk ayı veya yemek pişirme aleti
+ORAK|Ekin biçmeye yarayan eğri araç
+ÖLÇÜ|Bir şeyi ölçmek için kullanılan miktar
+ÖZET|Uzun bir anlatımın kısası
+PAÇA|Pantolonun ayak tarafındaki kısmı
+POTA|Basketbol topunun geçtiği çember ve düzenek
+PUMA|Büyük yabani kedi türü
+SAHA|Spor yapılan alan
+SİTE|Bir grup konut veya internet sayfası
+SODA|Gazlı içecek
+SOPA|Uzun kalın çubuk
+SULU|İçinde bol su olan
+ŞAİR|Şiir yazan kişi
+ŞANS|Talih
+ŞART|Bir şeyin gerçekleşmesi için gereken koşul
+ŞUBE|Bir kurumun başka yerdeki birimi
+TURA|Madeni paranın resimli yüzlerinden biri
+UFAK|Küçük
+UĞUR|Şans getirdiği düşünülen şey
+ULUS|Millet
+UMUT|Güzel bir şeyin olacağını bekleme duygusu
+USLU|Kurallara uyan, sakin davranan
+UYDU|Bir gezegenin çevresinde dönen cisim
+UZAY|Dünya dışındaki çok büyük boşluk
+UZUN|Kısanın karşıtı
+VEYA|Seçenekleri birbirine bağlayan söz
+VİDA|Döndürülerek takılan metal bağlantı parçası
+YAMA|Yırtığı kapatmak için dikilen parça
+YARI|Bir bütünün iki eşit parçasından biri
+YAYA|Yürüyerek giden kişi
+YENİ|Eski olmayan
+ZAMK|Kâğıt yapıştırmak için kullanılan madde
+ZEKA|Anlama ve öğrenme yeteneği
+ZEVK|Hoşlanma duygusu
+BALON|Havayla şişen renkli oyuncak
+BAŞAK|Tahıl bitkisinin taneli üst kısmı
+BAMYA|Yeşil, küçük taneli sebze
+BAVUL|Yolculukta eşyaları koyduğumuz çanta
+BAYAT|Taze olmayan
+BIÇAK|Yiyecekleri kesmeye yarayan araç
+BOYUN|Başımızı gövdemize bağlayan bölüm
+BİLET|Bir yere giriş veya yolculuk belgesi
+BİLYE|Camdan yapılmış küçük yuvarlak oyuncak
+BOZUK|Çalışmayan veya kırılmış olan
+BUHAR|Suyun gaz hali
+BÜYÜK|Küçüğün karşıtı
+BÜTÜN|Parçalanmamış, tamamı
+ÇOCUK|Henüz büyümekte olan insan
+EKMEK|Undan yapılan temel yiyecek
+FIRIN|Yemekleri pişirdiğimiz sıcak alet
+GÜZEL|Hoşa giden
+İPLİK|Dikiş dikmeye yarayan ince lif
+JETON|Bazı oyun makinelerinde kullanılan metal pul
+KABAK|Yeşil veya turuncu olabilen sebze
+KAĞIT|Üzerine yazılan malzeme
+KANAT|Kuşun uçmasını sağlayan uzuv
+MASAL|Hayalî olaylarla anlatılan öykü
+NİNNİ|Bebekleri uyutmak için söylenen şarkı
+RAKAM|Sayıları yazmaya yarayan işaret
+SAMAN|Kurumuş bitki sapları
+SEPET|İçinde eşya taşınan örgü kap
+SUSAM|Simidin üzerindeki küçük tohumlar
+ŞEHİR|Çok insanın yaşadığı büyük yerleşim
+TAHTA|Ağaçtan elde edilen düz parça
+TARLA|Sebze ve tahıl yetiştirilen toprak
+TAVAN|Odanın üst yüzeyi
+TEKNE|Suda giden küçük taşıt
+YEMEK|Beslenmek için yediğimiz yiyecek
+YÜZÜK|Parmağa takılan takı
+DALGA|Denizin yükselip alçalan hareketi
+ÇADIR|Kamp yaparken içinde kaldığımız örtülü yapı
+ÇARŞI|Dükkânların bulunduğu yer
+ÇÖREK|Fırında pişirilen tatlı veya tuzlu hamur işi
+GÖBEK|Karnımızın ortasındaki küçük iz
+BENEK|Küçük renkli nokta
+CEKET|Üstümüze giydiğimiz dış giysi
+ÇAMUR|Su ile toprağın karışımı
+DOLMA|İçi doldurulmuş sebze yemeği
+KÖPÜK|Küçük kabarcıkların bir araya gelmesi
+AYRAN|Yoğurt ve sudan yapılan içecek
+ÇEKİÇ|Çivi çakmaya yarayan araç
+DUVAR|Oda veya bahçenin sınırını oluşturan yapı
+EKRAN|Telefon ve televizyonun görüntü gösteren kısmı
+FİDAN|Yeni büyümekte olan genç ağaç
+GÜLÜŞ|Gülme biçimi
+HAMUR|Un ve suyla hazırlanan yumuşak karışım
+HAYAL|Zihnimizde canlandırdığımız düşünce
+İNSAN|Bizim gibi düşünebilen canlı
+KAPAK|Kabın üzerini örten parça
+KARGA|Siyah, güçlü sesli kuş
+KARIN|Göğsümüzün altındaki vücut bölümü
+KOLAY|Zor olmayan
+KONAK|Büyük ve eski ev
+KUMAŞ|Giysi dikmekte kullanılan malzeme
+KUZEY|Güneyin karşıtı olan yön
+MERAK|Bir şeyi öğrenmek isteme duygusu
+MEYVE|Bitkilerin elma ve armut gibi yenilen ürünü
+MÜZİK|Düzenli seslerden oluşan sanat
+PASTA|Doğum günlerinde yenen tatlı
+PAZAR|Haftanın son günü veya alışveriş yeri
+SAKIZ|Çiğnenen elastik şekerli ürün
+SAYGI|Başkalarının haklarına değer verme
+SEVGİ|Birini çok beğenme ve ona değer verme duygusu
+SICAK|Soğuğun karşıtı
+SOĞUK|Sıcağın karşıtı
+TEMİZ|Kirli olmayan
+YAZAR|Kitap ve hikâye yazan kişi
+YOLCU|Bir yere gitmek için taşıta binen kişi
+ZAMAN|Saatle ölçtüğümüz süre
+ACELE|Bir işi çabuk yapma isteği
+ADRES|Bir yerin bulunduğu konumu belirten bilgi
+AHŞAP|Ağaçtan yapılan malzeme
+ALBÜM|Fotoğrafların bir arada bulunduğu kitap
+ANLAM|Bir sözün ifade ettiği düşünce
+ARMUT|Sulu, altı geniş bir meyve
+AVUÇ|Elimizin iç bölümü
+AYAZ|Çok soğuk kuru hava
+BARIŞ|Kavganın ve savaşın olmadığı durum
+BASİT|Karmaşık olmayan
+BAŞKA|Farklı olan
+BESİN|Vücudumuza enerji veren yiyecek
+BETON|Bina yapımında kullanılan sert karışım
+BİLGİ|Öğrenerek edindiğimiz şey
+BİTKİ|Toprakta büyüyen canlı
+BÖLÜM|Bir bütünün parçası
+CEVAP|Soruya verilen karşılık
+CEZVE|Türk kahvesi pişirilen küçük kap
+ÇAKIL|Küçük yuvarlak taş
+ÇANAK|İçi çukur yuvarlak kap
+ÇEVRE|Bir şeyin etrafındaki alan
+ÇİMEN|Yerde büyüyen kısa yeşil ot
+ÇİZİM|Kalemle yapılan resim
+ÇUBUK|İnce uzun sert parça
+ÇUKUR|Yerdeki oyuk
+ÇUVAL|Büyük bez torba
+DAMAR|Kanımızın dolaştığı kanal
+DAMLA|Küçük su tanesi
+DAVET|Bir yere gelmesini isteme
+DEĞER|Bir şeyin önemi
+DEĞİL|Olumsuzluk bildiren söz
+DEMET|Bir araya bağlanmış çiçekler
+DEMİR|Sert metal türü
+DERİN|Yüzeyden dibe uzaklığı fazla olan
+DESTİ|Su koyulan toprak kap
+DİKEN|Bitkinin sivri ucu
+DİKİŞ|İğne ve iplikle birleştirme işi
+DİLİM|Kesilerek ayrılmış parça
+DİREK|Bir şeyi dik tutan uzun destek
+DURAK|Otobüsün yolcu alıp indirdiği yer
+EKSİK|Tam olmayan
+ELMAS|Çok sert ve parlak değerli taş
+EMZİK|Bebeklerin emdiği kauçuk veya silikon araç
+ENGEL|İlerlemeyi önleyen şey
+ERKEN|Beklenen zamandan önce
+ESMEK|Rüzgârın hareket etmesi
+EZBER|Bir bilgiyi akılda tutma
+FIRÇA|Boyama veya temizleme aracı
+FİKİR|Düşünce
+FİYAT|Bir şeyin para ile ölçülen değeri
+GARAJ|Arabanın konulduğu kapalı yer
+GENİŞ|Dar olmayan
+GEYİK|Dallı boynuzlu orman hayvanı
+GİTAR|Telleriyle çalınan müzik aleti
+GİYSİ|Üzerimize giydiğimiz eşya
+GÖLGE|Işığın önüne bir şey geçince oluşan karanlık alan
+GÖVDE|Ağacın ana bölümü
+GÜMÜŞ|Parlak beyaz değerli metal
+HABER|Bir olay hakkında verilen bilgi
+HAFİF|Ağır olmayan
+HAKEM|Spor kurallarını uygulayan kişi
+HALAT|Kalın sağlam ip
+HAMAK|İki yere bağlanan sallanır yatak
+HASTA|Sağlığı yerinde olmayan kişi
+HAVLU|Islak ellerimizi kuruladığımız kumaş
+HAYAT|Yaşam
+HAZIR|Kullanılmaya başlanabilecek durumda
+HEDEF|Ulaşmak istediğimiz yer veya amaç
+HIZLI|Çabuk hareket eden
+HURMA|Tatlı, kahverengi uzun meyve
+ISLAK|Su ile nemlenmiş olan
+İÇERİ|Dışarının karşıtı
+İLERİ|Gerinin karşıtı
+İRMİK|Buğdaydan elde edilen taneli ürün
+KABAN|Soğukta giyilen kalın dış giysi
+KABUK|Meyvenin veya ağacın dış yüzeyi
+KAFES|Hayvanlar için telli kapalı alan
+KAKAO|Çikolatanın yapıldığı bitki ürünü
+KALIP|Bir şeye biçim vermek için kullanılan kap
+KANAL|Suyun aktığı yapay yol
+KARAR|Bir konuda seçilen sonuç
+KASIM|Ekimden sonraki ay
+KAYAK|Karda kaymaya yarayan spor aracı
+KAYIP|Bulunamayan şey
+KAYMA|Bir yüzeyde sürtünerek ilerleme
+KAZMA|Toprağı kazmak için kullanılan araç
+KEBAP|Etle yapılan bir yemek
+KEKİK|Yemeklerde kullanılan kokulu bitki
+KEMİK|İskeletimizi oluşturan sert yapı
+KENAR|Bir şeyin sınırındaki bölüm
+KEŞİF|Yeni bir şey bulma
+KİLİM|Yere serilen dokuma örtü
+KİLİT|Kapıyı kapalı tutan düzenek
+KİRLİ|Temiz olmayan
+KİRPİ|Dikenli küçük memeli hayvan
+KONUM|Bir şeyin bulunduğu yer
+KORKU|Tehlike karşısında hissedilen duygu
+KOVAN|Arıların yaşadığı kutu
+KÖMÜR|Yakıt olarak kullanılan siyah madde
+KÖPRÜ|İki yeri birbirine bağlayan yapı
+KÖYLÜ|Köyde yaşayan kişi
+KUMRU|Güvercine benzeyen kuş
+KURAL|Uymamız gereken düzen
+KÜMES|Tavukların barındığı yer
+KÜREK|Toprağı taşımaya veya tekne çekmeye yarar
+KÜTÜK|Kesilmiş kalın ağaç parçası
+LEĞEN|Su koyulan geniş kap
+LİSTE|Alt alta yazılan şeylerin bütünü
+MACUN|Yoğun kıvamlı karışım
+MADEN|Yerin altından çıkarılan doğal madde
+MADDE|Cisimleri oluşturan şey
+MAKET|Bir yapının küçük ölçekli örneği
+MANGO|Tatlı tropikal meyve
+MANTI|İçi doldurulmuş küçük hamur parçaları
+MARUL|Salatada yenen yeşil yapraklı sebze
+MAYIS|Nisandan sonraki ay
+MELEK|Masallarda kanatlı iyilik varlığı
+METAL|Demir ve bakır gibi maddelerin ortak adı
+METRE|Uzunluk ölçü birimi
+MODEL|Bir şeyin örneği
+MOTOR|Taşıtı veya makineyi hareket ettiren düzenek
+MUTLU|Sevinçli olan
+MUZLU|İçinde muz bulunan
+NASIL|Bir şeyin biçimini soran sözcük
+NİSAN|Marttan sonraki ay
+NOKTA|Cümlenin sonundaki küçük işaret
+OĞLAK|Keçinin yavrusu
+ORGAN|Vücutta belli işi yapan bölüm
+ÖĞLEN|Günün ortasındaki zaman
+ÖRNEK|Bir şeyi anlatmak için gösterilen model
+PAMUK|Yumuşak beyaz bitki lifi
+PARÇA|Bir bütünün bölümü
+PARKE|Yere döşenen ahşap kaplama
+PATEN|Kaymak için kullanılan tekerlekli ayakkabı
+PATİK|Ayağa giyilen küçük örme giysi
+PELÜŞ|Yumuşak tüylü kumaş
+PENÇE|Hayvanın tırnaklı ayağı
+PLAKA|Araç üzerindeki numaralı levha
+POLEN|Çiçeklerin küçük üreme tanecikleri
+POSTA|Mektup ve paket taşıma hizmeti
+RAHAT|Sıkıntısız ve huzurlu
+RENDE|Peyniri küçük parçalara ayıran araç
+ROKET|Uzaya çıkabilen hızlı araç
+ROZET|Giysiye takılan küçük işaret
+SABUN|Ellerimizi yıkarken kullanılan madde
+SAHİL|Deniz veya göl kıyısı
+SAHNE|Gösteri yapılan yükseltilmiş alan
+SAKİN|Sessiz ve huzurlu
+SALON|Evin büyük oturma odası
+SALÇA|Domatesten yapılan yoğun yemek malzemesi
+SARAY|Hükümdarın yaşadığı büyük yapı
+SATIR|Yazıda yan yana giden kelimeler dizisi
+SELAM|Karşılaşınca söylenen iyi dilek
+SERÇE|Küçük, şehirlerde sık görülen kuş
+SERİN|Biraz soğuk
+SINAV|Bilgimizi ölçen sorular
+SINIR|İki alanı ayıran çizgi
+SİHİR|Masallardaki büyü gücü
+SİRKE|Ekşi yemek malzemesi
+SOKAK|Evlerin arasında uzanan yol
+SOLUK|Nefes veya rengi açılmış
+SONRA|Öncenin karşıtı
+SORUN|Çözülmesi gereken güçlük
+SÖĞÜT|İnce dallı bir ağaç
+SUCUK|Baharatlı et ürünü
+SULUK|Su taşımaya yarayan kap
+SÜSLÜ|Süslenmiş olan
+SÜTÇÜ|Süt satan kişi
+ŞEKİL|Bir cismin biçimi
+TABLO|Duvara asılan resim veya bilgi çizelgesi
+TAKIM|Birlikte yarışan kişiler
+TAMİR|Bozuk bir şeyi onarma
+TARAK|Saçımızı düzeltmeye yarar
+TARAF|Bir şeyin yönü veya bölümü
+TARİF|Bir yemeğin nasıl yapılacağını anlatır
+TARİH|Geçmişteki olayların incelenmesi veya gün bilgisi
+TAVLA|Zar ve pullarla oynanan oyun
+TEKER|Taşıtların yuvarlak parçası
+TEMEL|Bir yapının en altındaki taşıyıcı bölüm
+TENİS|Raketle oynanan spor
+TESTİ|Topraktan yapılan su kabı
+TOHUM|Bitkinin büyümesini başlatan küçük tane
+TOPUK|Ayağımızın arka bölümü
+TORBA|İçinde eşya taşıdığımız esnek kap
+TORUN|Çocuğumuzun çocuğu
+TOZLU|Üzeri toz kaplı olan
+TULUM|Tek parça giysi veya bir çalgı
+TURNA|Uzun bacaklı göçmen kuş
+TURŞU|Sebzelerin tuzlu veya sirkeli suda bekletilmesiyle yapılan yiyecek
+TUZLU|İçinde tuz bulunan
+ÜÇGEN|Üç kenarı olan şekil
+ÜZGÜN|Sevinçli olmayan
+VAGON|Trenin yolcu veya yük taşıyan bölümü
+VALİZ|Yolculukta eşya taşıdığımız çanta
+VAPUR|Denizde yolcu taşıyan gemi
+VİDEO|Hareketli görüntü kaydı
+VİŞNE|Kiraza benzeyen ekşi meyve
+VÜCUT|Canlının bedeni
+YAĞIŞ|Yağmur veya karın yeryüzüne düşmesi
+YAĞLI|İçinde yağ bulunan
+YANAK|Yüzümüzün iki yanındaki bölüm
+YARIŞ|Kimin daha başarılı olduğunu belirleyen oyun
+YAVAŞ|Hızlının karşıtı
+YAVRU|Hayvanın küçük çocuğu
+YAYLA|Yüksek ve geniş düzlük
+YEDEK|Gerektiğinde kullanılmak üzere ayrılan
+YILAN|Uzun, ayaksız sürüngen
+YOĞUN|Bir yerde çok bulunan veya sıkışık olan
+YONCA|Üç yapraklı bir bitki
+YORUM|Bir konu hakkında açıklanan düşünce
+YUDUM|Bir içişte alınan küçük miktar sıvı
+YUMAK|Sarılmış ip yığını
+YÜREK|Kalp
+YÜZME|Suda ilerleme sporu
+ZAFER|Bir yarışta veya mücadelede kazanılan başarı
+ZEMİN|Üzerinde durduğumuz yüzey
+ZIMBA|Kâğıtları birbirine tutturmaya yarayan araç
+ZEKİ|Çabuk anlayan ve öğrenen
+DARI|Küçük taneli bir tahıl
+SALI|Pazartesiden sonraki gün
+KİVİ|Kahverengi kabuklu, yeşil içli meyve
+ÜTÜ|Kıyafetlerin kırışıklığını açan alet
+EŞEK|Uzun kulaklı çiftlik hayvanı`;
 const EXTRA=`ADA AÇI ALT ANA ARA ATA AŞI BAĞ BAŞ BEN BİR BİZ BOŞ CAN DAR DİL DİZ FAL FAR GAZ GÖK GRİ HAL HAN HAP HAT İKİ İLK İYİ KAN KAS KEL KIL KIR KİM KUR KÜL MAL MAT MOR NAL NEM NET ODA OYA ÖTE PAS PAY RAF SAP SEN SES SIR SOL SON SUÇ ŞAH ŞEF ŞİŞ TAM TAT TEK TEN TER TİP TÜY TÜP ULU VAR YAĞ YAN YAŞ YEL YEM YER YOK ZOR ABLA ADIM AFİŞ AİLE AKIL ALAN ALIN AMCA ARKA ASKI ATEŞ AYNA BACA BALO BANK BANT BATI BİNA BORU BUĞU BÜYÜ CADI ÇAKI ÇARE DAHA DAMA DOĞA DOLU DOST EKİM ELEK FİLM GAGA HALA İLAÇ İSİM KALE KARE KASA KAZA KEÇE KİLO KOLA KONU KORU KUĞU KUYU LİSE MAMA MAYO MİDE MODA MÜZE NEŞE ODUN OLTA OTEL ÖDEV ÖĞLE ÖYKÜ PARA PİRE PUAN SAYI SIRA ŞİİR TAKI TANE TOKA UYKU VAZO YAPI YARA YAZI YUVA ÇOCUK EKMEK FIRIN GÜZEL İPLİK JETON KABAK KADIN KAĞIT KANAT KILIÇ MASAL NİNNİ RAKAM SAMAN SEPET SUSAM ŞEHİR TAHTA TARLA TAVAN TEKNE YEMEK YÜZÜK DALGA ÇADIR ÇARŞI ÇÖREK GÖBEK BENEK CEKET ÇAMUR DOLMA KÖPÜK AYRAN BIÇAK BOYUN ÇEKİÇ DUVAR EKRAN FİDAN GÜLÜŞ HAMUR HAYAL İNSAN KAPAK KARGA KARIN KOLAY KONAK KUMAŞ KUZEY MERAK MEYVE MÜZİK PASTA PAZAR SAKIZ SAYGI SEVGİ SICAK SOĞUK TATLI TEMİZ YAZAR YOLCU ZAMAN`;
 const upper=s=>s.normalize('NFC').toLocaleUpperCase('tr-TR');const entries=RAW.split('\n').map(s=>{let [word,hint]=s.split('|');return {word,hint}});const dictionary=new Set([...entries.map(x=>x.word),...EXTRA.split(/\s+/)]);
+// Additional common guesses, usable immediately even with no connection.
+const fallbackGuesses="ADA ACI AÇI AŞI BAĞ BAŞ BOŞ CAN DAR DİL DİZ FAR GAZ GÖK GRİ HAT İKİ İLK İYİ KAN KAS KIR KÜL MOR NAL NEM ODA PAY RAF SAP SES SOL SON TAT TEK TEN TER TÜY TÜP VAR YAĞ YAN YAŞ YEM YER YOK ZOR ABLA ADIM AFİŞ AİLE AKIL ALAN ALIN AMCA ARKA ASKI ATEŞ AYNA BACA BALO BANK BANT BATI BİNA BORU BUĞU BÜYÜ CADI ÇAKI ÇARE DAMA DOĞA DOLU DOST EKİM ELEK FİLM GAGA HALA İLAÇ İSİM KALE KARE KASA KAZA KEÇE KİLO KONU KORU KUĞU LİSE MAMA MAYO MİDE MODA MÜZE NEŞE ODUN OLTA OTEL ÖDEV ÖĞLE ÖYKÜ PARA PUAN SAYI SIRA ŞİİR TAKI TANE TOKA UYKU VAZO YAPI YARA YAZI YUVA AĞIZ AĞRI AĞIR AÇIK ARPA ASMA BABA BERE BİLE BLOK BOŞA CİPS ÇATI ÇENE ÇITA ÇUHA DANA DİŞİ DOKU DURU ESER ESKİ EZGİ FİLE FREN HANE HECE HİLE HOBİ İNCİ JÖLE KATI KAZI KENT KESİ KİRA KREM KURU KÜPE LİRA MEŞE NİCE OCAK ORAK ÖLÇÜ ÖZET PAÇA POTA PUMA SAHA SERİ SİTE SODA SOPA SULU ŞAİR ŞANS ŞART ŞEMA ŞUBE TART TİRE TURA UFAK UĞUR ULUS UMUT USLU UYDU UZAY UZUN VAHA VEYA VİDA YAMA YARI YAYA YENİ YÖRE YÜCE ZAMK ZEKA ZEVK BALON BAŞAK BAMYA BAVUL BAYAT BIÇAK BOYUN BİLET BİLYE BOZUK BUHAR BÜYÜK BÜTÜN ÇOCUK EKMEK FIRIN GÜZEL İPLİK JETON KABAK KAĞIT KANAT MASAL NİNNİ RAKAM SAMAN SEPET SUSAM ŞEHİR TAHTA TARLA TAVAN TEKNE YEMEK YÜZÜK DALGA ÇADIR ÇARŞI ÇÖREK GÖBEK BENEK CEKET ÇAMUR DOLMA KÖPÜK AYRAN ÇEKİÇ DUVAR EKRAN FİDAN GÜLÜŞ HAMUR HAYAL İNSAN KAPAK KARGA KARIN KOLAY KONAK KUMAŞ KUZEY MERAK MEYVE MÜZİK PASTA PAZAR SAKIZ SAYGI SEVGİ SICAK SOĞUK TATLI TEMİZ YAZAR YOLCU ZAMAN ABONE ACELE ACEMİ ADRES AHŞAP ALBÜM ALÇAK ALARM ANLAM ARMUT AVUÇ AYAZ BARIŞ BASİT BASKI BAŞKA BESİN BETON BİLGİ BİTKİ BODUR BOHÇA BOLCA BÖLÜM BUDAK CEVAP CEZVE CİHAZ ÇAKIL ÇANAK ÇEVRE ÇİMEN ÇİZİM ÇUBUK ÇUKUR ÇUVAL DAMAR DAMLA DAVET DEĞER DEĞİL DEMET DEMİR DERİN DESTİ DİKEN DİKİŞ DİLİM DİREK DOLGU DURAK EKSİK ELMAS EMZİK ENGEL ERKEN ESMEK EŞSİZ EVREN EZBER FIRÇA FİKİR FİTİL FİYAT GARAJ GEÇİT GELİN GENİŞ GEYİK GİTAR GİYSİ GÖLGE GÖRÜŞ GÖVDE GÜBRE GÜMÜŞ GÜVEN HABER HAFİF HAKEM HALAT HAMAK HANIM HASAT HASTA HAVLU HAYAT HAZIR HEDEF HIZLI HORON HURMA ISLAK İÇERİ İKLİM İLERİ İLMEK İRMİK KABAN KABUK KAFES KAKAO KALIP KANAL KANCA KAPLI KARAR KASAP KASIM KAVAK KAYAK KAYIP KAYIT KAYMA KAZMA KEBAP KEKİK KEMİK KENAR KESER KESİK KEŞİF KİLİM KİLİT KİRAZ KİRLİ KİRPİ KONUM KORKU KOVAN KÖMÜR KÖPRÜ KÖYLÜ KUBBE KULÜP KUMRU KURAK KURAL KÜMES KÜREK KÜTÜK LEĞEN LEVHA LİSTE LÜFER MACUN MADEN MADDE MAKET MANGO MANAV MANTI MARUL MAYIS MELEK METAL METRE MİMAR MİNİK MODEL MORAL MOTOR MUTLU MUZLU NABIZ NASIL NAZİK NEFES NİSAN NOKTA NÖBET NÜFUS OĞLAK ONLUK ORGAN ORTAK OYNAK ÖĞLEN ÖLÇEK ÖNERİ ÖRNEK ÖZLEM PABUÇ PAMUK PANEL PARÇA PARKE PASAJ PATEN PATİK PELÜŞ PENÇE PİYAZ PLAKA POLEN POSTA PUSLU RADYO RAHAT RAMPA RENDE ROKET ROZET SABIR SABUN SAÇAK SAHİL SAHNE SAKAL SAKİN SAKLI SALON SALÇA SANAL SANAT SARAY SATIR SAYAÇ SEBEP SELAM SERÇE SERİN SINAV SINIR SİHİR SİMGE SİRKE SİSLİ SOKAK SOLUK SONRA SORUN SÖĞÜT SÖKÜK SUCUK SULUK SÜREÇ SÜRGÜ SÜSLÜ SÜTÇÜ SÜTUN ŞAHİN ŞEKİL ŞERİT ŞİFRE ŞOFÖR ŞURUP TABAN TABLO TAKIM TAMİR TARAK TARAF TARİF TARİH TAŞIT TAVLA TEKER TEMEL TEMPO TENİS TERZİ TESTİ TOHUM TOPUK TORBA TORUN TOZLU TULUM TURNA TURŞU TUTAM TUTUM TUZLU TÜNEL UĞRAŞ UYARI UZMAN ÜÇGEN ÜZGÜN VAGON VALİZ VAPUR VATAN VİDEO VİRAJ VİŞNE VÜCUT YAĞIŞ YAĞLI YAMAÇ YANAK YANIT YARAR YARIŞ YAŞAM YAVAŞ YAVRU YAYLA YEDEK YEŞİL YILAN YOĞUN YONCA YORUM YUDUM YUMAK YÜREK YÜZME ZAFER ZEMİN ZIMBA ZİHİN ZİRVE ZEKİ DARI SALI KİVİ ÜTÜ EŞEK ARI";
+fallbackGuesses.split(/\s+/).forEach(w=>dictionary.add(w));
+const DICT_KEY='arena-dictionary-zemberek-v2';
+const DICT_URL='https://raw.githubusercontent.com/ahmetaa/zemberek-nlp/5fb3c445d217f0bcd47de501395151ff4832eac5/morphology/src/main/resources/tr/master-dictionary.dict';
+const validWord=w=>/^[ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ]{3,5}$/.test(w);
+function parseDictionary(raw){return [...new Set(raw.split(/\r?\n/).map(l=>l.split(/\s+/)[0]).filter(w=>/^[a-zçğıöşüâîû]{3,5}$/.test(w)).map(w=>upper(w.replace(/â/g,'a').replace(/î/g,'i').replace(/û/g,'u'))).filter(validWord))]}
+function showDictionary(full=false){const e=document.getElementById('dictStatus');if(e)e.textContent=`${dictionary.size.toLocaleString('tr-TR')} tahmin kelimesi • ${entries.length} soru${full?'':' • Temel sözlük'}`;}
+function applyDictionary(words){if(!Array.isArray(words)||words.length<7000||!words.every(validWord))return false;words.forEach(w=>dictionary.add(w));showDictionary(true);return true;}
+async function loadDictionary(){showDictionary();try{if(applyDictionary(JSON.parse(localStorage.getItem(DICT_KEY))))return;}catch{}try{const ctrl=new AbortController();const timeout=setTimeout(()=>ctrl.abort(),12000);let r;try{r=await fetch(DICT_URL,{signal:ctrl.signal,credentials:'omit',referrerPolicy:'no-referrer'});}finally{clearTimeout(timeout)}if(!r.ok)throw Error('Sözlük yüklenemedi');const words=parseDictionary(await r.text());if(!applyDictionary(words))throw Error('Sözlük eksik');try{localStorage.setItem(DICT_KEY,JSON.stringify(words));}catch{}}catch{showDictionary();}}
+
 function evaluate(guess,target){let g=[...guess],t=[...target],a=g.map(()=> 'absent'),counts={};g.forEach((c,i)=>{if(c===t[i])a[i]='correct';else counts[t[i]]=(counts[t[i]]||0)+1});g.forEach((c,i)=>{if(a[i]!=='correct'&&counts[c]>0){a[i]='present';counts[c]--}});return a}
 const $=id=>document.getElementById(id);let data={points:0,wins:0,best:0,seen:[],sound:true};try{const x=JSON.parse(localStorage.getItem('arena-v1'));if(x&&typeof x==='object')data={...data,...x};if(!Array.isArray(data.seen))data.seen=[]}catch{}function save(){try{localStorage.setItem('arena-v1',JSON.stringify(data))}catch{}}
 let length=4,mode='learn',target,rows=[],slots=[],revealed={},cursor=1,jokerUsed=false,hintUsed=false,done=false,score=0,players=[],scores=[],turn=0,clock=null,deadline=0,used=[],won=false;let audio;
@@ -218,12 +714,219 @@ function tone(success=false){if(!data.sound)return;try{audio??=new (window.Audio
 function home(){clearInterval(clock);$('home').hidden=false;$('play').hidden=true;$('total').textContent=data.points;$('cups').textContent=[1,5,10,20,50,100].filter(n=>data.wins>=n).length;$('best').textContent=data.best;$('sound').textContent=data.sound?'🔊':'🔇'}
 function start(m,names=[]){mode=m;players=names;scores=names.map(()=>0);turn=0;score=0;used=[];$('home').hidden=true;$('play').hidden=false;newWord()}
 function newWord(){clearInterval(clock);let pool=entries.filter(x=>x.word.length===length&&!used.includes(x.word)&&!data.seen.includes(x.word));if(!pool.length){data.seen=data.seen.filter(w=>w.length!==length);pool=entries.filter(x=>x.word.length===length&&!used.includes(x.word))}if(!pool.length)pool=entries.filter(x=>x.word.length===length);target=pool[Math.floor(Math.random()*pool.length)];used.push(target.word);data.seen.push(target.word);save();rows=[];revealed={0:target.word[0]};jokerUsed=false;hintUsed=false;done=false;won=false;resetSlots();$('controls').hidden=false;$('result').hidden=true;$('hint').disabled=false;$('joker').disabled=false;$('message').textContent='İlk harf hazır!';$('player').textContent=mode==='family'?players[turn%players.length]:mode==='champ'?'Şampiyonluk':'Öğrenme';$('roundLabel').textContent=mode==='family'?`${turn+1}/${players.length*3} tur`:'5 deneme';$('points').textContent=mode==='family'?scores[turn%players.length]:score;$('clock').textContent=mode==='champ'?'90 sn':'∞';if(mode==='champ'){deadline=Date.now()+90000;clock=setInterval(()=>{let left=Math.max(0,Math.ceil((deadline-Date.now())/1000));$('clock').textContent=left+' sn';if(!left)finish(false)},250)}render()}
-function resetSlots(){slots=Array.from({length},(_,i)=>revealed[i]||'');cursor=slots.findIndex((x,i)=>i>0&&!x);if(cursor<0)cursor=length}
-function render(){const board=$('board');board.replaceChildren();for(let r=0;r<5;r++){let row=document.createElement('div');row.className='guessrow';for(let c=0;c<length;c++){let active=r===rows.length&&!done,prev=rows[r],el=document.createElement(active?'button':'div');el.className='tile';if(prev){el.textContent=prev.word[c];el.classList.add(prev.colors[c])}else if(active){el.textContent=slots[c];el.classList.add('active');if(c===0)el.classList.add('locked');else if(revealed[c]&&slots[c]===revealed[c])el.classList.add('prefill');el.setAttribute('aria-label',`${c+1}. harf ${slots[c]||'boş'}`);el.disabled=c===0;el.onclick=()=>{slots[c]='';cursor=c;render()}}else if(!r&&!c){el.textContent=target.word[0]}row.append(el)}board.append(row)}let states={};let rank={absent:1,present:2,correct:3};rows.forEach(r=>[...r.word].forEach((c,i)=>{if(!states[c]||rank[r.colors[i]]>rank[states[c]])states[c]=r.colors[i]}));document.querySelectorAll('.key').forEach(k=>{k.className='key '+(states[k.dataset.key]||'');k.disabled=done});$('submit').disabled=done||slots.some(c=>!c)}
-function add(c){if(done)return;let i=cursor;if(i<1||i>=length||slots[i])i=slots.findIndex((x,j)=>j>0&&!x);if(i<0)return;slots[i]=c;cursor=slots.findIndex((x,j)=>j>i&&!x);if(cursor<0)cursor=slots.findIndex((x,j)=>j>0&&!x);render()}
+function resetSlots(){firstKey=true;slots=Array.from({length},(_,i)=>revealed[i]||'');cursor=slots.findIndex((x,i)=>i>0&&!x);if(cursor<0)cursor=length}
+function render(){const board=$('board');board.replaceChildren();for(let r=0;r<5;r++){let row=document.createElement('div');row.className='guessrow';for(let c=0;c<length;c++){let active=r===rows.length&&!done,prev=rows[r],el=document.createElement(active?'button':'div');el.className='tile';if(prev){el.textContent=prev.word[c];el.classList.add(prev.colors[c])}else if(active){el.textContent=slots[c];el.classList.add('active');if(c===0)el.classList.add('locked');else if(revealed[c]&&slots[c]===revealed[c])el.classList.add('prefill');el.setAttribute('aria-label',`${c+1}. harf ${slots[c]||'boş'}`);el.disabled=c===0;el.onclick=()=>{firstKey=false;slots[c]='';cursor=c;render()}}else if(!r&&!c){el.textContent=target.word[0]}row.append(el)}board.append(row)}let states={};let rank={absent:1,present:2,correct:3};rows.forEach(r=>[...r.word].forEach((c,i)=>{if(!states[c]||rank[r.colors[i]]>rank[states[c]])states[c]=r.colors[i]}));document.querySelectorAll('.key').forEach(k=>{k.className='key '+(states[k.dataset.key]||'');k.disabled=done});$('submit').disabled=done||slots.some(c=>!c)}
+let firstKey=true;
+function add(c){if(done)return;if(firstKey){firstKey=false;if(c===target.word[0]&&cursor===1&&!slots[1])return;}let i=cursor;if(i<1||i>=length||slots[i])i=slots.findIndex((x,j)=>j>0&&!x);if(i<0)return;slots[i]=c;cursor=slots.findIndex((x,j)=>j>i&&!x);if(cursor<0)cursor=slots.findIndex((x,j)=>j>0&&!x);render()}
 function erase(){if(done)return;let i=cursor>1&&cursor<length?cursor-1:length-1;while(i>0&&!slots[i])i--;if(i>0){slots[i]='';cursor=i;render()}}
-function submit(){if(done||slots.some(c=>!c))return;let word=slots.join('');if(!dictionary.has(word)){$('message').textContent='Bu kelime listemizde yok. Hakkın duruyor!';tone();return}let colors=evaluate(word,target.word);rows.push({word,colors});colors.forEach((x,i)=>{if(x==='correct')revealed[i]=word[i]});if(word===target.word){finish(true);return}if(rows.length===5){finish(false);return}resetSlots();$('message').textContent=`${5-rows.length} hakkın kaldı, devam!`;tone();render()}
+function submit(){if(done||slots.some(c=>!c))return;let word=slots.join('');if(!dictionary.has(word)){$('message').textContent=`“${word}” sözlükte bulunamadı. Hakkın duruyor! I ve İ harflerini kontrol et.`;tone();return}let colors=evaluate(word,target.word);rows.push({word,colors});colors.forEach((x,i)=>{if(x==='correct')revealed[i]=word[i]});if(word===target.word){finish(true);return}if(rows.length===5){finish(false);return}resetSlots();$('message').textContent=`${5-rows.length} hakkın kaldı, devam!`;tone();render()}
 function finish(success){if(done)return;done=true;won=success;clearInterval(clock);let earned=success?Math.max(10,length*20+(5-rows.length)*10-(jokerUsed?20:0)-(hintUsed&&mode!=='learn'?10:0)):0;score+=earned;if(mode==='family')scores[turn%players.length]+=earned;data.points+=earned;if(success)data.wins++;if(mode==='champ')data.best=Math.max(data.best,score);save();$('points').textContent=mode==='family'?scores[turn%players.length]:score;$('message').textContent=success?'Müthiş tahmin!':'Her denemede yeni bir şey öğrendin.';$('controls').hidden=true;$('result').hidden=false;$('resultTitle').textContent=success?'🎉 Harika!':'🌟 Bir dahaki sefere!';$('answer').textContent='Kelime: '+target.word;$('definition').textContent=target.hint;$('earned').textContent=earned?'+'+earned+' puan':'Tekrar denemeye hazırsın!';$('next').textContent=mode==='champ'&&!success||mode==='family'&&turn+1===players.length*3?'Sonuçları gör →':mode==='family'?'Sıradaki oyuncu →':'Sonraki kelime →';tone(success);render()}
 function finishSession(){$('finishTitle').textContent=mode==='family'?'🏆 Aile yarışması sonuçları':'🏆 Şampiyonluk sonucu';$('ranking').replaceChildren();let a=mode==='family'?players.map((name,i)=>({name,value:scores[i]})).sort((a,b)=>b.value-a.value):[{name:'Toplam puan',value:score},{name:'Rekor',value:data.best}];a.forEach(x=>{let d=document.createElement('div');d.className='scoreline';let n=document.createElement('span'),s=document.createElement('b');n.textContent=x.name;s.textContent=x.value+' puan';d.append(n,s);$('ranking').append(d)});$('finishDialog').showModal()}
-for(let letters of ['ABCÇDEFGĞH','IİJKLMNOÖP','RSŞTUÜVYZ']){let row=document.createElement('div');row.className='keyrow';for(let c of letters){let k=document.createElement('button');k.className='key';k.dataset.key=c;k.textContent=c;k.onclick=()=>add(c);row.append(k)}$('keyboard').append(row)}document.querySelectorAll('[data-length]').forEach(b=>b.onclick=()=>{length=Number(b.dataset.length);document.querySelectorAll('[data-length]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{if(b.dataset.mode==='family'){$('names').replaceChildren();addPlayer('Oyuncu 1');addPlayer('Oyuncu 2');$('familyDialog').showModal()}else start(b.dataset.mode)});function addPlayer(name){if($('names').children.length>=4)return;let label=document.createElement('label'),input=document.createElement('input');label.textContent=`${$('names').children.length+1}. oyuncu`;input.value=name;input.maxLength=18;label.append(input);$('names').append(label);$('addPlayer').disabled=$('names').children.length>=4}$('addPlayer').onclick=()=>addPlayer('Oyuncu '+($('names').children.length+1));$('familyStart').onclick=()=>{let names=[...$('names').querySelectorAll('input')].map((x,i)=>x.value.trim()||'Oyuncu '+(i+1));$('familyDialog').close();start('family',names)};$('hint').onclick=()=>{hintUsed=true;$('message').textContent='💡 '+target.hint;$('hint').disabled=true};$('joker').onclick=()=>{let i=[...target.word].findIndex((_,j)=>j>0&&!revealed[j]);if(i<0)return;revealed[i]=target.word[i];slots[i]=target.word[i];jokerUsed=true;$('joker').disabled=true;$('message').textContent='✨ Bir harf açıldı!';render()};$('erase').onclick=erase;$('submit').onclick=submit;$('next').onclick=()=>{if(mode==='champ'&&!won||mode==='family'&&turn+1===players.length*3){finishSession();return}turn++;newWord()};$('finishHome').onclick=()=>{$('finishDialog').close();home()};$('exit').onclick=home;$('sound').onclick=()=>{data.sound=!data.sound;save();$('sound').textContent=data.sound?'🔊':'🔇'};$('help').onclick=()=>$('helpDialog').showModal();$('listen').onclick=()=>{if(!('speechSynthesis'in window)){$('message').textContent='Bu tarayıcı seslendirmeyi desteklemiyor.';return}let u=new SpeechSynthesisUtterance(target.word);u.lang='tr-TR';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)};document.addEventListener('keydown',e=>{if($('play').hidden||done||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Enter'){e.preventDefault();submit()}else if(e.key==='Backspace'){e.preventDefault();erase()}else if(/^[ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ]$/.test(upper(e.key))){e.preventDefault();add(upper(e.key))}});home();if('serviceWorker'in navigator&&window.isSecureContext&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script></body></html>
+for(let letters of ['ABCÇDEFGĞH','IİJKLMNOÖP','RSŞTUÜVYZ']){let row=document.createElement('div');row.className='keyrow';for(let c of letters){let k=document.createElement('button');k.className='key';k.dataset.key=c;k.textContent=c;k.onclick=()=>add(c);row.append(k)}$('keyboard').append(row)}document.querySelectorAll('[data-length]').forEach(b=>b.onclick=()=>{length=Number(b.dataset.length);document.querySelectorAll('[data-length]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{if(b.dataset.mode==='family'){$('names').replaceChildren();addPlayer('Oyuncu 1');addPlayer('Oyuncu 2');$('familyDialog').showModal()}else start(b.dataset.mode)});function addPlayer(name){if($('names').children.length>=4)return;let label=document.createElement('label'),input=document.createElement('input');label.textContent=`${$('names').children.length+1}. oyuncu`;input.value=name;input.maxLength=18;label.append(input);$('names').append(label);$('addPlayer').disabled=$('names').children.length>=4}$('addPlayer').onclick=()=>addPlayer('Oyuncu '+($('names').children.length+1));$('familyStart').onclick=()=>{let names=[...$('names').querySelectorAll('input')].map((x,i)=>x.value.trim()||'Oyuncu '+(i+1));$('familyDialog').close();start('family',names)};$('hint').onclick=()=>{hintUsed=true;$('message').textContent='💡 '+target.hint;$('hint').disabled=true};$('joker').onclick=()=>{let i=[...target.word].findIndex((_,j)=>j>0&&!revealed[j]);if(i<0)return;revealed[i]=target.word[i];slots[i]=target.word[i];jokerUsed=true;$('joker').disabled=true;$('message').textContent='✨ Bir harf açıldı!';render()};$('erase').onclick=erase;$('submit').onclick=submit;$('next').onclick=()=>{if(mode==='champ'&&!won||mode==='family'&&turn+1===players.length*3){finishSession();return}turn++;newWord()};$('finishHome').onclick=()=>{$('finishDialog').close();home()};$('exit').onclick=home;$('sound').onclick=()=>{data.sound=!data.sound;save();$('sound').textContent=data.sound?'🔊':'🔇'};$('help').onclick=()=>$('helpDialog').showModal();$('listen').onclick=()=>{if(!('speechSynthesis'in window)){$('message').textContent='Bu tarayıcı seslendirmeyi desteklemiyor.';return}let u=new SpeechSynthesisUtterance(target.word);u.lang='tr-TR';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)};document.addEventListener('keydown',e=>{if($('play').hidden||done||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Enter'){e.preventDefault();submit()}else if(e.key==='Backspace'){e.preventDefault();erase()}else if(/^[ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ]$/.test(upper(e.key))){e.preventDefault();add(upper(e.key))}});home();loadDictionary();if('serviceWorker'in navigator&&window.isSecureContext&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+<!-- Zemberek-NLP Turkish master dictionary, Copyright 2018 Ahmet A. Akın, Mehmet D. Akın. Source: https://github.com/ahmetaa/zemberek-nlp. Filtered to 3–5 Turkish-letter words and normalized; Apache License 2.0.
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+-->
+</body></html>
