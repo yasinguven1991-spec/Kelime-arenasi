@@ -1,0 +1,229 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101735"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Kelime Arenası</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><style>
+:root{color-scheme:dark;--navy:#101735;--panel:#1c2b52;--gold:#ffd878;--blue:#4c79ff;--green:#167d50;--yellow:#b58313;--muted:#aab9d7}*{box-sizing:border-box}body{margin:0;font:16px system-ui,-apple-system,sans-serif;color:#fff;background:radial-gradient(ellipse at 50% 0,#253f85 0%,#101735 46%,#090e20 100%);min-height:100dvh}main{max-width:500px;margin:auto;padding:calc(12px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));}button,input{font:inherit}button{border:0;color:inherit;cursor:pointer;touch-action:manipulation;font-weight:750;border-radius:13px;background:#293e70;min-height:44px}button:active{transform:scale(.98)}button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}button:disabled{opacity:.48;cursor:default}h1,h2,p{margin:0}h1{font-size:clamp(32px,9vw,46px);line-height:1;letter-spacing:-1.5px;color:var(--gold);text-shadow:0 2px 20px #ffca6350}h2{font-size:20px}small,.muted{color:var(--muted)}.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.logo{font-weight:900;letter-spacing:1.7px;color:var(--gold);font-size:12px}.icon{min-width:44px;padding:0 10px}.hero{text-align:center;padding:25px 8px 20px}.hero p{margin:10px 0;color:#c9d8ff}.pill{display:inline-block;border:1px solid #ffffff30;border-radius:20px;padding:6px 12px;color:#e3eaff;font-size:12px;letter-spacing:1px}.panel{padding:14px;background:#1c2b52cc;border:1px solid #ffffff20;border-radius:20px;margin-bottom:12px;box-shadow:0 8px 28px #0003}.stats,.options,.actions{display:flex;gap:8px}.stats>div{flex:1;text-align:center;padding:8px 3px}.stats b{display:block;font-size:21px;color:var(--gold)}.options button,.actions button{flex:1}.options button[aria-pressed=true]{background:var(--gold);color:#22243b}.mode{display:flex;text-align:left;align-items:center;width:100%;gap:12px;padding:14px;margin-top:9px;background:linear-gradient(110deg,#294fa5,#223970)}.mode strong{display:block;font-size:18px}.mode small{display:block;font-weight:500;margin-top:3px}.mode span:first-child{font-size:27px}.primary{background:linear-gradient(120deg,#416fff,#2448c7);box-shadow:0 3px 10px #0b1d61}.gold{background:linear-gradient(120deg,#ffdf87,#e9af3f);color:#18203b}.full{width:100%;margin-top:9px}.board{display:grid;gap:5px;justify-content:center;margin:9px auto 12px}.guessrow{display:flex;gap:5px}.tile{width:clamp(42px,13vw,64px);height:clamp(40px,11.6vw,58px);border-radius:9px;border:1px solid #6077ab;background:#16264a;display:grid;place-items:center;font-size:clamp(21px,6vw,30px);font-weight:900;min-height:0;padding:0}.tile.active{border:2px solid #c5d6ff}.tile.locked{color:var(--gold);border-color:var(--gold)}.tile.correct,.key.correct{background:var(--green);border-color:#5ddd98}.tile.present,.key.present{background:var(--yellow);border-color:#ffd878}.tile.absent,.key.absent{background:#3b4861;border-color:#59667b}.tile.prefill{background:#234c43;border-color:#67cc91}.gamebar{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px}.gamebar b{color:var(--gold);font-size:19px}.keyrow{display:flex;gap:4px;margin:4px 0}.key{flex:1;min-width:0;padding:0;font-size:17px;border-radius:7px;min-height:43px;background:#344b7b}.key:disabled{opacity:.7}.message{min-height:34px;text-align:center;padding:7px;color:#f7dc9c;font-size:14px;font-weight:650}.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;font-size:11px;color:#c5d0e7;margin:10px 0}.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:3px}.result{text-align:center}.result h2{color:var(--gold);font-size:27px;margin-bottom:5px}.result p{margin:5px 0}.hidden,[hidden]{display:none!important}input{width:100%;background:#101735;color:white;border:1px solid #6276a5;border-radius:9px;padding:10px;margin:6px 0}dialog{width:min(92vw,460px);background:#19294c;border:1px solid #6981af;color:white;border-radius:20px;padding:20px}dialog::backdrop{background:#000a}dialog p{margin:9px 0;line-height:1.5}label{display:block;font-size:14px}.footer{text-align:center;font-size:12px;color:var(--muted);padding:4px}.scoreline{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #ffffff18}.mini{font-size:13px} @media(max-height:710px){.hero{padding:14px 0}.board{gap:3px;margin:5px auto}.tile{height:39px}.guessrow{gap:4px}.key{min-height:37px}.panel{padding:10px;margin-bottom:8px}.message{min-height:28px;padding:4px}.legend{margin:5px 0}.header{margin-bottom:7px}}
+</style></head><body><main><header class="header"><div class="logo">✦ KELİME ARENASI</div><div><button class="icon" id="sound" aria-label="Sesi aç veya kapat">🔊</button> <button class="icon" id="help" aria-label="Nasıl oynanır">?</button></div></header><section id="home"><div class="hero"><span class="pill">TÜRKÇE KELİME YARIŞMASI</span><h1 style="margin-top:13px">KELİME<br>ARENASI</h1><p>İlk harf bizden, zafer senden!</p></div><div class="panel stats"><div><small>⭐ Puan</small><b id="total">0</b></div><div><small>🏆 Kupa</small><b id="cups">0</b></div><div><small>🔥 Rekor</small><b id="best">0</b></div></div><div class="panel"><h2>Kelime uzunluğu</h2><div class="options" style="margin-top:10px"><button data-length="3" aria-pressed="false">3 harf</button><button data-length="4" aria-pressed="true">4 harf</button><button data-length="5" aria-pressed="false">5 harf</button></div></div><div class="panel"><h2>Yarışma modunu seç</h2><button class="mode" data-mode="learn"><span>📚</span><span><strong>Öğrenme modu</strong><small>Süresiz, rahatça keşfet</small></span></button><button class="mode" data-mode="champ"><span>🏆</span><span><strong>Şampiyonluk</strong><small>90 saniye · seri yap, rekor kır</small></span></button><button class="mode" data-mode="family"><span>👨‍👩‍👧</span><span><strong>Aile yarışması</strong><small>2–4 oyuncu · sırayla yarışın</small></span></button></div><div class="footer">Reklamsız • Üyeliksiz • Bilgiler yalnızca cihazında</div></section><section id="play" hidden><div class="gamebar"><button class="icon" id="exit" aria-label="Ana menü">‹</button><div><small id="player"></small><br><b id="points">0</b> puan</div><div><small id="roundLabel"></small><br><b id="clock">∞</b></div></div><div id="board" class="board" aria-label="Tahmin tahtası"></div><div class="legend"><span><i style="background:var(--green)"></i>Doğru yer</span><span><i style="background:var(--yellow)"></i>Başka yer</span><span><i style="background:#64748b"></i>Harf yok</span></div><div id="message" class="message" role="status" aria-live="polite"></div><div id="controls"><div class="actions"><button id="hint">💡 İpucu</button><button id="joker">✨ Harf aç</button></div><div id="keyboard" style="margin-top:7px"></div><div class="actions" style="margin-top:7px"><button id="erase">⌫ Sil</button><button class="gold" id="submit" style="flex:2">TAHMİN ET</button></div></div><div id="result" class="panel result" hidden><h2 id="resultTitle"></h2><p id="answer"></p><p id="definition" class="muted"></p><p id="earned"></p><button id="listen" class="full">🔊 Kelimeyi dinle</button><button id="next" class="gold full">Sonraki kelime →</button></div></section></main><dialog id="helpDialog"><h2>Nasıl oynanır?</h2><p>İlk harf hazır. Kalan harfleri seç ve 5 denemede kelimeyi bul.</p><p>🟩 Doğru harf, doğru yerde.<br>🟨 Harf var, yeri yanlış.<br>⬜ Harf yok ya da fazladan kullanılmış.</p><p>Yeşil harfler sonraki denemeye taşınır. Bir kutuya dokunarak değiştirebilirsin. Sözlükte bulunmayan tahmin hakkını azaltmaz. Her kelimede bir harf jokeri var.</p><p>Telefonuna eklemek için Safari'de Paylaş → Ana Ekrana Ekle (yayımlanmış web adresinden).</p><button class="full gold" onclick="this.closest('dialog').close()">Anladım!</button></dialog><dialog id="familyDialog"><h2>Aile yarışması</h2><p>Herkes aynı uzunlukta üç farklı kelime çözer.</p><div id="names"></div><button class="full" id="addPlayer">+ Oyuncu ekle</button><button class="full gold" id="familyStart">Yarışmayı başlat</button><button class="full" onclick="this.closest('dialog').close()">Vazgeç</button></dialog><dialog id="finishDialog"><h2 id="finishTitle">Yarışma bitti!</h2><div id="ranking"></div><button class="gold full" id="finishHome">Ana menüye dön</button></dialog><script>
+const RAW=`ARI|Bal yapan böcek
+AYI|Bal seven iri hayvan
+BAL|Arıların yaptığı tatlı
+BEZ|Temizlik için kumaş
+CAM|Penceredeki şeffaf malzeme
+DAĞ|Çok yüksek yeryüzü şekli
+DİŞ|Yemekleri çiğnememizi sağlar
+DUT|Ağaçta yetişen tatlı meyve
+GÖL|Karalarla çevrili su
+GÜL|Dikenli çiçek
+GÜN|Yirmi dört saatlik süre
+KAR|Kışın yağan beyaz taneler
+KAŞ|Gözümüzün üstündeki kıllar
+KAZ|Uzun boyunlu kümes hayvanı
+KEK|Fırında pişen yumuşak tatlı
+KIŞ|En soğuk mevsim
+KIZ|Dişi çocuk
+KOL|Omuzdan ele uzanır
+KUŞ|Kanatlı hayvan
+KUM|Plajda kale yaptığımız taneler
+MUZ|Uzun sarı meyve
+NAR|Kırmızı taneli meyve
+PUL|Mektuba yapıştırılan küçük kâğıt
+SAÇ|Başımızda uzayan teller
+SÜT|İnekten gelen beyaz içecek
+TAÇ|Kralların başına taktığı süs
+TAŞ|Sert doğal parça
+TOP|Futbolda kullanılan yuvarlak oyuncak
+TUZ|Yemeklere tat veren beyaz taneler
+YAZ|En sıcak mevsim
+YOL|Arabaların gittiği yer
+YÜZ|Gözümüz, burnumuz, ağzımız burada
+ZİL|Teneffüste çalar
+DEV|Masallardaki kocaman yaratık
+ÇAY|Demlikte demlenen içecek
+ÇİM|Bahçedeki kısa yeşil otlar
+BUZ|Donmuş su
+KÖY|Küçük yerleşim yeri
+GÖZ|Görmemizi sağlayan organ
+FİL|Hortumlu büyük hayvan
+MUM|Yakılınca ışık veren nesne
+TEL|İnce uzun metal
+ŞAL|Omuzlara alınan örtü
+ÇAN|Sallanınca ses çıkaran metal
+YAY|Ok atmak için kullanılır
+SAZ|Telli çalgı
+CEP|Pantolonda eşya koyduğumuz yer
+DAL|Ağacın kolları
+KAP|İçine bir şey konan eşya
+TAY|Atın yavrusu
+ZAR|Noktalı oyun küpü
+PİL|Oyuncaklara enerji verir
+KOÇ|Erkek koyun
+KÜP|Altı kare yüzü olan şekil
+ÇİT|Bahçenin etrafındaki engel
+BOT|Kışlık uzun ayakkabı
+KAT|Binanın üst üste bölümleri
+MAÇ|İki takımın karşılaşması
+SEL|Taşan sular
+BOY|Ne kadar uzun olduğumuz
+SİS|Yere yakın, görüşü azaltan bulut
+ELMA|Kırmızı ya da yeşil çıtır meyve
+AĞAÇ|Gövdesi, dalları, yaprakları olan bitki
+KUZU|Koyunun yavrusu
+KEDİ|Miyavlayan hayvan
+ÜZÜM|Salkım salkım meyve
+ERİK|Yeşil ya da mor küçük meyve
+İNEK|Möö diyen hayvan
+İĞNE|Dikiş dikmeye yarar
+NİNE|Annemizin veya babamızın annesi
+DEDE|Annemizin veya babamızın babası
+ANNE|Bizi büyüten ebeveyn
+KAYA|Büyük sert taş
+OKUL|Öğrenmek için gittiğimiz yer
+MASA|Üzerinde yemek yediğimiz eşya
+KAPI|Odaya girip çıktığımız yer
+OYUN|Eğlenceli etkinlik
+TREN|Raylarda giden taşıt
+UÇAK|Gökyüzünde uçan taşıt
+GEMİ|Denizde yüzen büyük taşıt
+BOYA|Resimleri renklendirir
+KUTU|İçine eşya koyduğumuz kap
+LALE|Bir bahar çiçeği
+PİDE|Fırında pişen hamur işi
+AYVA|Sarı, sert meyve
+NANE|Ferah kokulu yeşil yaprak
+KURT|Uluyan yaban hayvanı
+FARE|Küçük kemirgen hayvan
+KEÇİ|Sakallı çiftlik hayvanı
+DEVE|Hörgüçlü çöl hayvanı
+ETEK|Belden aşağı giyilir
+ATKI|Boynumuza sardığımız giysi
+DANS|Müzikle yapılan hareket
+KUPA|Yarışma ödülü
+GECE|Günün karanlık bölümü
+SAAT|Zamanı gösterir
+PARK|Salıncak ve kaydırakların olduğu yer
+TAVA|Yumurta pişirdiğimiz kap
+SOBA|Odayı ısıtan alet
+HALI|Yere serilen örtü
+BOĞA|Erkek sığır
+ÇİVİ|Çekiçle tahtaya çakılır
+KOVA|Kulplu su kabı
+ŞİŞE|Kapaklı içecek kabı
+TEPE|Dağdan küçük yükselti
+DERE|Küçük akarsu
+HAVA|Soluduğumuz şey
+RÜYA|Uyurken gördüklerimiz
+NOTA|Do, re, mi gibi müzik işareti
+RENK|Kırmızı, mavi, sarı gibi
+MAVİ|Açık gökyüzünün rengi
+SARI|Limonun rengi
+KALP|Kanı pompalayan organ
+AYAK|Yürümemizi sağlar
+OMUZ|Kolun gövdeye bağlandığı yer
+İPEK|Böcek kozasından elde edilen lif
+IŞIK|Karanlığı aydınlatır
+ILIK|Ne sıcak ne soğuk
+ALTI|Beşten sonraki sayı
+YEDİ|Bir haftadaki gün sayısı
+DÖRT|Üçten sonraki sayı
+ÇİFT|Tek olmayan
+ADAM|Yetişkin erkek
+YAKA|Gömleğin boyun kısmı
+ŞAKA|Güldürmek için söylenen söz
+KÖŞE|İki duvarın birleştiği yer
+KÖPEK|Havlayan evcil hayvan
+BULUT|Gökyüzündeki su damlacıkları topluluğu
+DENİZ|Tuzlu büyük su
+GÜNEŞ|Dünyayı aydınlatan yıldız
+SINIF|Okulda ders işlediğimiz oda
+KALEM|Yazı yazma aracı
+ÇİÇEK|Bitkinin renkli bölümü
+KİRAZ|Kırmızı, çekirdekli küçük meyve
+LİMON|Sarı ekşi meyve
+İNCİR|İçi küçük çekirdekli meyve
+KAVUN|Yazın yenen kokulu büyük meyve
+HAVUÇ|Turuncu kök sebze
+MISIR|Patlamışı sinemada yenir
+SOĞAN|Doğrarken göz yaşartır
+SİMİT|Susamlı halka hamur işi
+ÇORBA|Kaşıkla içilen yemek
+BÖREK|Yufkadan yapılan yemek
+ORMAN|Çok sayıda ağacın olduğu yer
+NEHİR|Büyük akarsu
+ASLAN|Yeleli büyük kedi
+TİLKİ|Kızıl, uzun kuyruklu hayvan
+ZEBRA|Siyah beyaz çizgili hayvan
+KOYUN|Yünü olan çiftlik hayvanı
+HOROZ|Sabahları öten hayvan
+TAVUK|Yumurta veren kümes hayvanı
+BALIK|Suda yaşayan yüzgeçli hayvan
+YUNUS|Zeki deniz memelisi
+PANDA|Bambu yiyen siyah beyaz ayı
+ÖRDEK|Vak vak diyen kuş
+ŞAPKA|Başımıza taktığımız giysi
+ÇANTA|Kitaplarımızı taşıdığımız eşya
+ÇORAP|Ayakkabıdan önce giyilir
+KAZAK|Sıcak tutan üst giysi
+KİTAP|Sayfaları olan okuma eşyası
+SİLGİ|Kalem yazısını siler
+RESİM|Boyalarla yaptığımız çizim
+ŞARKI|Sözleri olan müzik
+ALTIN|Sarı değerli maden
+SABAH|Günün başlangıcı
+AKŞAM|Güneşin batmasına yakın zaman
+HAFTA|Yedi günlük süre
+TATİL|Dinlenme zamanı
+BAHÇE|Bitkilerin yetiştiği açık alan
+ÇİLEK|Kırmızı, tohumları dışında olan meyve
+BİBER|Bazen acı olan sebze
+PİLAV|Pirinçten yapılan yemek
+KÖFTE|Kıymadan yapılan yemek
+MAKAS|Kâğıt kesmeye yarar
+ROBOT|Komutla çalışan makine
+TOPAÇ|Döndürülerek oynanan oyuncak
+BEBEK|Çok küçük çocuk
+ŞEKER|Tatlı beyaz taneler
+LOKUM|Yumuşak geleneksel Türk tatlısı
+HELVA|Tahinden de yapılan tatlı
+BADEM|Sert kabuklu kuruyemiş
+CEVİZ|İçi beyne benzeyen kuruyemiş
+KAŞIK|Çorba içmeye yarar
+ÇATAL|Dişli yemek aleti
+TABAK|Yemek koyduğumuz düz kap
+YATAK|Üzerinde uyuduğumuz eşya
+DOLAP|Kıyafet koyduğumuz eşya
+PERDE|Pencereyi örten kumaş
+LAMBA|Odayı aydınlatan alet
+KAYIK|Kürekle çekilen küçük tekne
+DAVUL|Tokmakla çalınan çalgı
+KEMAN|Yayla çalınan çalgı
+TAKSİ|Ücretle yolcu taşıyan araba
+PEMBE|Kırmızı ile beyaz karışımı renk
+YEŞİL|Çimenlerin rengi
+BEYAZ|Karın rengi
+SİYAH|En koyu renk
+BURUN|Koku almamızı sağlar
+KULAK|Duymamızı sağlar
+BACAK|Kalçadan ayağa uzanan uzuv
+DÜĞME|Gömleği iliklemeye yarar
+IRMAK|Büyük akarsu
+SEKİZ|Yediden sonraki sayı
+DOKUZ|Sekizden sonraki sayı
+ARABA|Dört tekerlekli taşıt
+SİNEK|Vızıldayan küçük böcek
+BÖCEK|Altı bacaklı hayvan
+FENER|Taşınabilir ışık kaynağı`;
+const EXTRA=`ADA AÇI ALT ANA ARA ATA AŞI BAĞ BAŞ BEN BİR BİZ BOŞ CAN DAR DİL DİZ FAL FAR GAZ GÖK GRİ HAL HAN HAP HAT İKİ İLK İYİ KAN KAS KEL KIL KIR KİM KUR KÜL MAL MAT MOR NAL NEM NET ODA OYA ÖTE PAS PAY RAF SAP SEN SES SIR SOL SON SUÇ ŞAH ŞEF ŞİŞ TAM TAT TEK TEN TER TİP TÜY TÜP ULU VAR YAĞ YAN YAŞ YEL YEM YER YOK ZOR ABLA ADIM AFİŞ AİLE AKIL ALAN ALIN AMCA ARKA ASKI ATEŞ AYNA BACA BALO BANK BANT BATI BİNA BORU BUĞU BÜYÜ CADI ÇAKI ÇARE DAHA DAMA DOĞA DOLU DOST EKİM ELEK FİLM GAGA HALA İLAÇ İSİM KALE KARE KASA KAZA KEÇE KİLO KOLA KONU KORU KUĞU KUYU LİSE MAMA MAYO MİDE MODA MÜZE NEŞE ODUN OLTA OTEL ÖDEV ÖĞLE ÖYKÜ PARA PİRE PUAN SAYI SIRA ŞİİR TAKI TANE TOKA UYKU VAZO YAPI YARA YAZI YUVA ÇOCUK EKMEK FIRIN GÜZEL İPLİK JETON KABAK KADIN KAĞIT KANAT KILIÇ MASAL NİNNİ RAKAM SAMAN SEPET SUSAM ŞEHİR TAHTA TARLA TAVAN TEKNE YEMEK YÜZÜK DALGA ÇADIR ÇARŞI ÇÖREK GÖBEK BENEK CEKET ÇAMUR DOLMA KÖPÜK AYRAN BIÇAK BOYUN ÇEKİÇ DUVAR EKRAN FİDAN GÜLÜŞ HAMUR HAYAL İNSAN KAPAK KARGA KARIN KOLAY KONAK KUMAŞ KUZEY MERAK MEYVE MÜZİK PASTA PAZAR SAKIZ SAYGI SEVGİ SICAK SOĞUK TATLI TEMİZ YAZAR YOLCU ZAMAN`;
+const upper=s=>s.normalize('NFC').toLocaleUpperCase('tr-TR');const entries=RAW.split('\n').map(s=>{let [word,hint]=s.split('|');return {word,hint}});const dictionary=new Set([...entries.map(x=>x.word),...EXTRA.split(/\s+/)]);
+function evaluate(guess,target){let g=[...guess],t=[...target],a=g.map(()=> 'absent'),counts={};g.forEach((c,i)=>{if(c===t[i])a[i]='correct';else counts[t[i]]=(counts[t[i]]||0)+1});g.forEach((c,i)=>{if(a[i]!=='correct'&&counts[c]>0){a[i]='present';counts[c]--}});return a}
+const $=id=>document.getElementById(id);let data={points:0,wins:0,best:0,seen:[],sound:true};try{const x=JSON.parse(localStorage.getItem('arena-v1'));if(x&&typeof x==='object')data={...data,...x};if(!Array.isArray(data.seen))data.seen=[]}catch{}function save(){try{localStorage.setItem('arena-v1',JSON.stringify(data))}catch{}}
+let length=4,mode='learn',target,rows=[],slots=[],revealed={},cursor=1,jokerUsed=false,hintUsed=false,done=false,score=0,players=[],scores=[],turn=0,clock=null,deadline=0,used=[],won=false;let audio;
+function tone(success=false){if(!data.sound)return;try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume();[success?660:350,...(success?[880,1100]:[])].forEach((f,i)=>{let o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.105;o.frequency.value=f;g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.001,t+.14);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.15)})}catch{}}
+function home(){clearInterval(clock);$('home').hidden=false;$('play').hidden=true;$('total').textContent=data.points;$('cups').textContent=[1,5,10,20,50,100].filter(n=>data.wins>=n).length;$('best').textContent=data.best;$('sound').textContent=data.sound?'🔊':'🔇'}
+function start(m,names=[]){mode=m;players=names;scores=names.map(()=>0);turn=0;score=0;used=[];$('home').hidden=true;$('play').hidden=false;newWord()}
+function newWord(){clearInterval(clock);let pool=entries.filter(x=>x.word.length===length&&!used.includes(x.word)&&!data.seen.includes(x.word));if(!pool.length){data.seen=data.seen.filter(w=>w.length!==length);pool=entries.filter(x=>x.word.length===length&&!used.includes(x.word))}if(!pool.length)pool=entries.filter(x=>x.word.length===length);target=pool[Math.floor(Math.random()*pool.length)];used.push(target.word);data.seen.push(target.word);save();rows=[];revealed={0:target.word[0]};jokerUsed=false;hintUsed=false;done=false;won=false;resetSlots();$('controls').hidden=false;$('result').hidden=true;$('hint').disabled=false;$('joker').disabled=false;$('message').textContent='İlk harf hazır!';$('player').textContent=mode==='family'?players[turn%players.length]:mode==='champ'?'Şampiyonluk':'Öğrenme';$('roundLabel').textContent=mode==='family'?`${turn+1}/${players.length*3} tur`:'5 deneme';$('points').textContent=mode==='family'?scores[turn%players.length]:score;$('clock').textContent=mode==='champ'?'90 sn':'∞';if(mode==='champ'){deadline=Date.now()+90000;clock=setInterval(()=>{let left=Math.max(0,Math.ceil((deadline-Date.now())/1000));$('clock').textContent=left+' sn';if(!left)finish(false)},250)}render()}
+function resetSlots(){slots=Array.from({length},(_,i)=>revealed[i]||'');cursor=slots.findIndex((x,i)=>i>0&&!x);if(cursor<0)cursor=length}
+function render(){const board=$('board');board.replaceChildren();for(let r=0;r<5;r++){let row=document.createElement('div');row.className='guessrow';for(let c=0;c<length;c++){let active=r===rows.length&&!done,prev=rows[r],el=document.createElement(active?'button':'div');el.className='tile';if(prev){el.textContent=prev.word[c];el.classList.add(prev.colors[c])}else if(active){el.textContent=slots[c];el.classList.add('active');if(c===0)el.classList.add('locked');else if(revealed[c]&&slots[c]===revealed[c])el.classList.add('prefill');el.setAttribute('aria-label',`${c+1}. harf ${slots[c]||'boş'}`);el.disabled=c===0;el.onclick=()=>{slots[c]='';cursor=c;render()}}else if(!r&&!c){el.textContent=target.word[0]}row.append(el)}board.append(row)}let states={};let rank={absent:1,present:2,correct:3};rows.forEach(r=>[...r.word].forEach((c,i)=>{if(!states[c]||rank[r.colors[i]]>rank[states[c]])states[c]=r.colors[i]}));document.querySelectorAll('.key').forEach(k=>{k.className='key '+(states[k.dataset.key]||'');k.disabled=done});$('submit').disabled=done||slots.some(c=>!c)}
+function add(c){if(done)return;let i=cursor;if(i<1||i>=length||slots[i])i=slots.findIndex((x,j)=>j>0&&!x);if(i<0)return;slots[i]=c;cursor=slots.findIndex((x,j)=>j>i&&!x);if(cursor<0)cursor=slots.findIndex((x,j)=>j>0&&!x);render()}
+function erase(){if(done)return;let i=cursor>1&&cursor<length?cursor-1:length-1;while(i>0&&!slots[i])i--;if(i>0){slots[i]='';cursor=i;render()}}
+function submit(){if(done||slots.some(c=>!c))return;let word=slots.join('');if(!dictionary.has(word)){$('message').textContent='Bu kelime listemizde yok. Hakkın duruyor!';tone();return}let colors=evaluate(word,target.word);rows.push({word,colors});colors.forEach((x,i)=>{if(x==='correct')revealed[i]=word[i]});if(word===target.word){finish(true);return}if(rows.length===5){finish(false);return}resetSlots();$('message').textContent=`${5-rows.length} hakkın kaldı, devam!`;tone();render()}
+function finish(success){if(done)return;done=true;won=success;clearInterval(clock);let earned=success?Math.max(10,length*20+(5-rows.length)*10-(jokerUsed?20:0)-(hintUsed&&mode!=='learn'?10:0)):0;score+=earned;if(mode==='family')scores[turn%players.length]+=earned;data.points+=earned;if(success)data.wins++;if(mode==='champ')data.best=Math.max(data.best,score);save();$('points').textContent=mode==='family'?scores[turn%players.length]:score;$('message').textContent=success?'Müthiş tahmin!':'Her denemede yeni bir şey öğrendin.';$('controls').hidden=true;$('result').hidden=false;$('resultTitle').textContent=success?'🎉 Harika!':'🌟 Bir dahaki sefere!';$('answer').textContent='Kelime: '+target.word;$('definition').textContent=target.hint;$('earned').textContent=earned?'+'+earned+' puan':'Tekrar denemeye hazırsın!';$('next').textContent=mode==='champ'&&!success||mode==='family'&&turn+1===players.length*3?'Sonuçları gör →':mode==='family'?'Sıradaki oyuncu →':'Sonraki kelime →';tone(success);render()}
+function finishSession(){$('finishTitle').textContent=mode==='family'?'🏆 Aile yarışması sonuçları':'🏆 Şampiyonluk sonucu';$('ranking').replaceChildren();let a=mode==='family'?players.map((name,i)=>({name,value:scores[i]})).sort((a,b)=>b.value-a.value):[{name:'Toplam puan',value:score},{name:'Rekor',value:data.best}];a.forEach(x=>{let d=document.createElement('div');d.className='scoreline';let n=document.createElement('span'),s=document.createElement('b');n.textContent=x.name;s.textContent=x.value+' puan';d.append(n,s);$('ranking').append(d)});$('finishDialog').showModal()}
+for(let letters of ['ABCÇDEFGĞH','IİJKLMNOÖP','RSŞTUÜVYZ']){let row=document.createElement('div');row.className='keyrow';for(let c of letters){let k=document.createElement('button');k.className='key';k.dataset.key=c;k.textContent=c;k.onclick=()=>add(c);row.append(k)}$('keyboard').append(row)}document.querySelectorAll('[data-length]').forEach(b=>b.onclick=()=>{length=Number(b.dataset.length);document.querySelectorAll('[data-length]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{if(b.dataset.mode==='family'){$('names').replaceChildren();addPlayer('Oyuncu 1');addPlayer('Oyuncu 2');$('familyDialog').showModal()}else start(b.dataset.mode)});function addPlayer(name){if($('names').children.length>=4)return;let label=document.createElement('label'),input=document.createElement('input');label.textContent=`${$('names').children.length+1}. oyuncu`;input.value=name;input.maxLength=18;label.append(input);$('names').append(label);$('addPlayer').disabled=$('names').children.length>=4}$('addPlayer').onclick=()=>addPlayer('Oyuncu '+($('names').children.length+1));$('familyStart').onclick=()=>{let names=[...$('names').querySelectorAll('input')].map((x,i)=>x.value.trim()||'Oyuncu '+(i+1));$('familyDialog').close();start('family',names)};$('hint').onclick=()=>{hintUsed=true;$('message').textContent='💡 '+target.hint;$('hint').disabled=true};$('joker').onclick=()=>{let i=[...target.word].findIndex((_,j)=>j>0&&!revealed[j]);if(i<0)return;revealed[i]=target.word[i];slots[i]=target.word[i];jokerUsed=true;$('joker').disabled=true;$('message').textContent='✨ Bir harf açıldı!';render()};$('erase').onclick=erase;$('submit').onclick=submit;$('next').onclick=()=>{if(mode==='champ'&&!won||mode==='family'&&turn+1===players.length*3){finishSession();return}turn++;newWord()};$('finishHome').onclick=()=>{$('finishDialog').close();home()};$('exit').onclick=home;$('sound').onclick=()=>{data.sound=!data.sound;save();$('sound').textContent=data.sound?'🔊':'🔇'};$('help').onclick=()=>$('helpDialog').showModal();$('listen').onclick=()=>{if(!('speechSynthesis'in window)){$('message').textContent='Bu tarayıcı seslendirmeyi desteklemiyor.';return}let u=new SpeechSynthesisUtterance(target.word);u.lang='tr-TR';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)};document.addEventListener('keydown',e=>{if($('play').hidden||done||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Enter'){e.preventDefault();submit()}else if(e.key==='Backspace'){e.preventDefault();erase()}else if(/^[ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ]$/.test(upper(e.key))){e.preventDefault();add(upper(e.key))}});home();if('serviceWorker'in navigator&&window.isSecureContext&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
